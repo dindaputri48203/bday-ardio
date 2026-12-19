@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Ardio Ilham</title>
+  <!-- Google Fonts Estetik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- Library efek konfeti untuk sparkling -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #2b0f14;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(128, 24, 42, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 24px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Container Efek Salju Love Transparan */
+    #loveSnowContainer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 15;
+    }
+
+    .love-flake {
+      position: absolute;
+      top: -40px;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: fallLove linear forwards;
+    }
+
+    @keyframes fallLove {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-opacity, 0.45);
+      }
+      85% {
+        opacity: var(--max-opacity, 0.45);
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--drift, 20px)) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Transisi Tirai Terbuka (Kiri & Kanan) */
+    #curtainOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+    }
+
+    #curtainOverlay.show {
+      display: block;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      width: 51%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 18px,
+          rgba(0, 0, 0, 0.16) 36px,
+          rgba(0, 0, 0, 0.16) 54px
+        ),
+        linear-gradient(180deg, #52111d 0%, #3a0c15 55%, #24070d 100%);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+      transition: transform 1.45s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 2px solid rgba(243, 214, 220, 0.35);
+      transform: translateX(0);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 2px solid rgba(243, 214, 220, 0.35);
+      transform: translateX(0);
+    }
+
+    #curtainOverlay.open .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    #curtainOverlay.open .curtain-right {
+      transform: translateX(102%);
+    }
+
+    /* Efek Kursor Mesin Ketik */
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      animation: blinkCursor 0.85s infinite;
+      font-weight: 400;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Sistem Halaman (Step-by-Step) */
+    .step {
+      position: relative;
+      z-index: 10;
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(64, 17, 26, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 38px 26px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 25px 60px rgba(15, 4, 7, 0.65);
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Animasi Loading Detak Jantung Love */
+    .heart-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .heart-svg {
+      width: 92px;
+      height: 92px;
+      filter: drop-shadow(0 0 18px rgba(243, 214, 220, 0.6));
+      animation: heartbeat 1.05s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%   { transform: scale(1); }
+      14%  { transform: scale(1.22); }
+      28%  { transform: scale(1); }
+      42%  { transform: scale(1.18); }
+      70%  { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .loading-text {
+      margin-top: 22px;
+      font-size: 13.5px;
+      color: #f3d6dc;
+      letter-spacing: 1px;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Countdown Timer */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px 6px;
+    }
+
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 10px;
+      color: #f3d6dc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 5px;
+    }
+
+    .cd-date {
+      font-size: 13px;
+      color: #f3d6dc;
+      opacity: 0.9;
+      margin-top: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    h1 span {
+      font-style: italic;
+      color: #f3d6dc;
+    }
+
+    .subtitle {
+      color: #e6d5d8;
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .tap-hint {
+      font-size: 12px;
+      color: #f3d6dc;
+      opacity: 0.85;
+      margin-top: 22px;
+      letter-spacing: 0.5px;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* Tombol Utama */
+    .btn-main {
+      background: linear-gradient(135deg, #ffffff 0%, #f0e4e6 100%);
+      color: #5c1623;
+      border: none;
+      padding: 13px 30px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-main:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 11px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Tombol Uji Coba Sementara */
+    .btn-test {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3d6dc;
+      border: 1px dashed rgba(243, 214, 220, 0.5);
+      padding: 8px 18px;
+      font-size: 11.5px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-test:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Step 3: Lilin Interaktif (Tiup Lilin) */
+    .candle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 10px 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .candle-wrapper {
+      position: relative;
+      width: 60px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .flame-box {
+      position: relative;
+      width: 24px;
+      height: 44px;
+      margin-bottom: -2px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 36px;
+      background: radial-gradient(ellipse at bottom, #ffffff 15%, #ffe680 45%, #ff8c2b 85%, transparent 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px #ffaa44, 0 0 38px rgba(255, 190, 90, 0.75);
+      transform-origin: center bottom;
+      animation: flicker 0.15s infinite alternate ease-in-out;
+    }
+
+    .flame-halo {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 72px;
+      background: radial-gradient(circle, rgba(255, 200, 120, 0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulseHalo 1.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes flicker {
+      0%   { transform: translateX(-50%) scale(1, 1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(0.95, 1.07) rotate(2deg); }
+    }
+
+    @keyframes pulseHalo {
+      0%   { opacity: 0.7; transform: translateX(-50%) scale(0.95); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .flame-box.blown-out {
+      opacity: 0;
+      transform: scale(0.2) translateY(8px);
+      pointer-events: none;
+    }
+
+    .wick {
+      width: 3px;
+      height: 10px;
+      background: #220b0f;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .candle-body {
+      width: 24px;
+      height: 108px;
+      border-radius: 5px 5px 4px 4px;
+      background: repeating-linear-gradient(
+        -35deg,
+        #f8e6ea 0px,
+        #f8e6ea 10px,
+        #c85a74 10px,
+        #c85a74 20px
+      );
+      box-shadow:
+        inset -4px 0 6px rgba(43, 15, 20, 0.35),
+        inset 3px 0 5px rgba(255, 255, 255, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      bottom: 118px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      filter: blur(3px);
+      pointer-events: none;
+      animation: riseSmoke 1.8s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% {
+        transform: translate(-50%, 0) scale(0.8);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translate(calc(-50% + var(--smoke-x, 12px)), -42px) scale(2);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translate(calc(-50% - var(--smoke-x, 12px)), -90px) scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    .wish-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.5;
+      color: #f8e9ec;
+      min-height: 64px;
+      transition: opacity 0.45s ease;
+    }
+
+    .wish-subhint {
+      font-size: 12px;
+      color: #f3d6dc;
+      opacity: 0.8;
+      margin-top: 6px;
+      letter-spacing: 0.4px;
+      animation: pulse 1.8s infinite;
+    }
+
+    /* Step Game: Mini Game Shuffle Cup */
+    .cup-stage {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 175px;
+      margin: 26px auto 18px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cup-slot {
+      position: absolute;
+      bottom: 8px;
+      width: 82px;
+      height: 135px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      transition: left 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cup-prize {
+      position: absolute;
+      bottom: 4px;
+      width: 58px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 10px;
+      z-index: 1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+      transition: transform 0.3s ease;
+    }
+
+    .cup-svg-wrap {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 92px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .cup-slot.lifted .cup-svg-wrap {
+      transform: translateY(-68px);
+    }
+
+    .cup-status {
+      font-size: 14px;
+      color: #f3d6dc;
+      min-height: 40px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* Step 4: Amplop Estetik dengan Baby's Breath & Segel Hati */
+    .envelope-stage {
+      cursor: pointer;
+      margin: 22px auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .envelope-tilt {
+      width: 280px;
+      max-width: 100%;
+      filter: drop-shadow(0 16px 28px rgba(10, 2, 4, 0.5));
+      animation: floatTilt 3.2s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-stage:hover .envelope-tilt {
+      animation-play-state: paused;
+      transform: scale(1.04) rotate(0deg);
+    }
+
+    @keyframes floatTilt {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50%      { transform: rotate(3.5deg) translateY(-6px); }
+    }
+
+    .envelope-hint-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      color: #f3d6dc;
+      font-size: 12.5px;
+      font-style: italic;
+      opacity: 0.9;
+      animation: pulse 2s infinite;
+    }
+
+    .paper-letter {
+      display: none;
+      background: #fffdfb;
+      color: #4a121c;
+      padding: 24px 20px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 14.2px;
+      line-height: 1.8;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.38);
+      border-top: 5px solid #80182a;
+      margin-bottom: 22px;
+      min-height: 180px;
+      animation: slideUpPaper 0.7s ease forwards;
+    }
+
+    @keyframes slideUpPaper {
+      from { opacity: 0; transform: translateY(35px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Step Notes: Botol Kaca "Little notes, just for you" */
+    .bottle-wrap {
+      position: relative;
+      width: 170px;
+      height: 295px;
+      margin: 10px auto 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: center bottom;
+    }
+
+    .bottle-wrap.shaking {
+      animation: jarShake 0.65s ease-in-out;
+    }
+
+    @keyframes jarShake {
+      0%   { transform: rotate(0deg) translateX(0); }
+      15%  { transform: rotate(-9deg) translateX(-8px); }
+      30%  { transform: rotate(9deg) translateX(8px); }
+      45%  { transform: rotate(-7deg) translateX(-6px); }
+      60%  { transform: rotate(7deg) translateX(6px); }
+      75%  { transform: rotate(-4deg) translateX(-3px); }
+      90%  { transform: rotate(3deg) translateX(2px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+
+    .bottle-cap {
+      width: 68px;
+      height: 20px;
+      background: linear-gradient(180deg, #a8283f 0%, #6e1525 100%);
+      border: 2px solid #f3d6dc;
+      border-radius: 6px;
+      z-index: 3;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .bottle-neck {
+      width: 58px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border-left: 2px solid rgba(255, 255, 255, 0.38);
+      border-right: 2px solid rgba(255, 255, 255, 0.38);
+      margin-top: -2px;
+      z-index: 2;
+    }
+
+    .bottle-body {
+      position: relative;
+      width: 162px;
+      height: 245px;
+      margin-top: -4px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(243, 214, 220, 0.16) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      border-radius: 52px 52px 32px 32px;
+      box-shadow:
+        inset 10px 0 18px rgba(255, 255, 255, 0.15),
+        inset -8px -8px 20px rgba(15, 4, 7, 0.35),
+        0 16px 35px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    /* Efek kilap kaca botol */
+    .bottle-body::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      left: 16px;
+      width: 10px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .note-token {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s ease, top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.45s ease;
+      user-select: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .note-token svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .note-token:hover {
+      transform: scale(1.16) !important;
+      z-index: 20;
+    }
+
+    .note-token.maroon {
+      background: #80182a;
+      color: #f8e9ec;
+    }
+
+    .note-token.cream {
+      background: #fffdfb;
+      color: #80182a;
+    }
+
+    .note-token.blush {
+      background: #f3d6dc;
+      color: #5c1623;
+    }
+
+    /* Modal Popup Note */
+    .note-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 5, 8, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .note-modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    .note-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: #fffdfb;
+      color: #4a121c;
+      padding: 32px 24px 26px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      border-top: 6px solid #80182a;
+      animation: popNote 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popNote {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .note-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      color: #80182a;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+    }
+
+    .note-modal-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3d6dc;
+      color: #80182a;
+      box-shadow: 0 4px 12px rgba(128, 24, 42, 0.18);
+    }
+
+    .note-modal-icon svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .note-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #5c1623;
+      margin-bottom: 12px;
+    }
+
+    .note-modal-msg {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #4a121c;
+      margin-bottom: 22px;
+    }
+
+    .btn-maroon {
+      background: linear-gradient(135deg, #9e2a3f 0%, #6e1525 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 26px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(128, 24, 42, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-maroon:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Step 5: Spin Wheel dengan Tulisan */
+    .wheel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 22px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 22px solid #ffffff;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      display: block;
+    }
+
+    .wheel-result {
+      margin-top: 16px;
+      font-size: 15px;
+      color: #f3d6dc;
+      font-weight: 500;
+      min-height: 26px;
+    }
+
+    @keyframes sparkleGlow {
+      0% { transform: scale(0.95); opacity: 0.7; text-shadow: 0 0 8px rgba(255, 255, 255, 0.4); }
+      50% { transform: scale(1.04); opacity: 1; text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 30px rgba(243, 214, 220, 0.8); }
+      100% { transform: scale(1); opacity: 1; text-shadow: 0 0 10px rgba(255, 255, 255, 0.6); }
+    }
+
+    .result-sparkle {
+      animation: sparkleGlow 0.9s ease-out forwards;
+      color: #ffffff;
+    }
+
+    /* Step 6: Penutup */
+    .closing-text {
+      font-size: 15px;
+      color: #e6d5d8;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 18px;
+      min-height: 85px;
+    }
+
+    .closing-sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #f3d6dc;
+      font-size: 20px;
+      margin-top: 8px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .closing-sign.show {
+      opacity: 1;
+    }
+
+    /* Tombol Musik Melayang */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(64, 17, 26, 0.92);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      z-index: 100;
+    }
+
+    .music-btn.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container Efek Salju Love Transparan (Aktif dari Step 2 sampai Penutup) -->
+  <div id="loveSnowContainer"></div>
+
+  <!-- Overlay Tirai Terbuka (Muncul setelah Countdown selesai) -->
+  <div id="curtainOverlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+  </div>
+
+  <!-- Elemen Audio -->
+  <audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Play/Pause Musik Melayang -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic(event)">
+    <span>❚❚</span> Pause Lagu
+  </button>
+
+  <!-- STEP 1: Putar Lagu Dulu -->
+  <div class="step active" id="step1">
+    <div class="badge">For You</div>
+    <h1>Hai, <span>Sayang</span></h1>
+    <p class="subtitle">
+      Play dulu lagunyaa sayang.
+    </p>
+    <button class="btn-main" onclick="mulaiLagu()">▶ Putar Lagu & Mulai</button>
+  </div>
+
+  <!-- STEP LOADING: Animasi Detak Jantung Love -->
+  <div class="step" id="stepLoading">
+    <div class="heart-loader">
+      <svg class="heart-svg" viewBox="0 0 24 24" fill="#f3d6dc" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <p class="loading-text">menyiapkan kejutan buat kamu...</p>
+    </div>
+  </div>
+
+  <!-- STEP COUNTDOWN: Terkunci sampai 22 Desember 2026 00:00 WIB -->
+  <div class="step" id="stepCountdown">
+    <div class="badge">Locked</div>
+    <h1 style="font-size: 26px;">Tunggu Sebentar Ya, <span>Sayang</span></h1>
+    <p class="subtitle" style="margin-bottom: 6px;">
+      Kejutan ini baru bisa dibuka tepat pada waktunya:
+    </p>
+    <p class="cd-date">22 Desember 2026 • 00:00 WIB</p>
+
+    <div class="countdown-grid">
+      <div class="cd-box">
+        <div class="cd-num" id="cdDays">00</div>
+        <div class="cd-label">Hari</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdHours">00</div>
+        <div class="cd-label">Jam</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdMinutes">00</div>
+        <div class="cd-label">Menit</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdSeconds">00</div>
+        <div class="cd-label">Detik</div>
+      </div>
+    </div>
+
+    <p class="tap-hint" style="margin-top: 12px;">Sabar ya, belum waktunya dibuka ✦</p>
+
+    <!-- HAPUS BARIS TOMBOL INI KALAU SUDAH SELESAI EDIT -->
+    <button class="btn-test" onclick="ujiCobaBuka()">🔧 Uji Coba (Lewati Countdown)</button>
+  </div>
+
+  <!-- STEP 2: Bagian Awalan (Klik di sembarang area) -->
+  <div class="step" id="step2" onclick="keStep(3)" style="cursor: pointer;">
+    <div class="badge">Special Day</div>
+    <h1>happy birthday, <span>ardio Ilham</span></h1>
+    <p class="subtitle">
+      Ngga nyangka udah nambah umur saja kamuu. maaci sayang sudah menemani hari harikuu, maaci uda bikin aku senyumm.
+    </p>
+    <p class="tap-hint">Ketuk di mana saja untuk lanjut ✦</p>
+  </div>
+
+  <!-- STEP 3: Lilin Interaktif (Make a wish & blow out the candle) -->
+  <div class="step" id="step3">
+    <div class="candle-stage" onclick="tiupLilin()">
+      <div class="candle-wrapper" id="candleWrapper">
+        <div class="flame-box" id="flameBox">
+          <div class="flame-halo"></div>
+          <div class="flame"></div>
+        </div>
+        <div class="wick"></div>
+        <div class="candle-body"></div>
+      </div>
+
+      <p class="wish-text" id="wishText">
+        Make a wish..<br>.. and blow out the candle
+      </p>
+      <p class="wish-subhint" id="wishHint">Ketuk lilinnya untuk meniup ✦</p>
+    </div>
+
+    <button class="btn-main" id="btnKeSurat" style="display: none; margin-top: 8px;" onclick="keStep('Game')">Lanjut Main Game ✦</button>
+  </div>
+
+  <!-- STEP GAME: Mini Game Shuffle Cup sebelum baca surat -->
+  <div class="step" id="stepGame">
+    <div class="badge">Mini Game</div>
+    <h1 style="font-size: 25px;">Tebak Di Mana <span>Aku!</span></h1>
+    <p class="subtitle" style="margin-bottom: 6px; font-size: 13.5px;">
+      Harus bener nebaknya baru boleh baca surat yaa~
+    </p>
+
+    <div class="cup-stage" id="cupStage">
+      <div class="cup-slot" id="cup0" onclick="pilihCup(0)" style="left: 10px;">
+        <div class="cup-svg-wrap">
+          <svg viewBox="0 0 80 92" width="78" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 14 L64 14 L74 84 Q75 90 68 90 L12 90 Q5 90 6 84 Z" fill="#80182a" stroke="#f3d6dc" stroke-width="2.5"/>
+            <ellipse cx="40" cy="14" rx="24" ry="7" fill="#5c1623" stroke="#f3d6dc" stroke-width="2"/>
+            <path d="M11 66 L69 66" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 42 C40 36 33 36 33 41 C33 46 40 50 40 50 C40 50 47 46 47 41 C47 36 40 36 40 42 Z" fill="#f3d6dc"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cup-slot lifted" id="cup1" onclick="pilihCup(1)" style="left: 114px;">
+        <img src="foto_cup.png" alt="Foto Mini Game" class="cup-prize" id="cupPrize">
+        <div class="cup-svg-wrap">
+          <svg viewBox="0 0 80 92" width="78" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 14 L64 14 L74 84 Q75 90 68 90 L12 90 Q5 90 6 84 Z" fill="#80182a" stroke="#f3d6dc" stroke-width="2.5"/>
+            <ellipse cx="40" cy="14" rx="24" ry="7" fill="#5c1623" stroke="#f3d6dc" stroke-width="2"/>
+            <path d="M11 66 L69 66" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 42 C40 36 33 36 33 41 C33 46 40 50 40 50 C40 50 47 46 47 41 C47 36 40 36 40 42 Z" fill="#f3d6dc"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cup-slot" id="cup2" onclick="pilihCup(2)" style="left: 218px;">
+        <div class="cup-svg-wrap">
+          <svg viewBox="0 0 80 92" width="78" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 14 L64 14 L74 84 Q75 90 68 90 L12 90 Q5 90 6 84 Z" fill="#80182a" stroke="#f3d6dc" stroke-width="2.5"/>
+            <ellipse cx="40" cy="14" rx="24" ry="7" fill="#5c1623" stroke="#f3d6dc" stroke-width="2"/>
+            <path d="M11 66 L69 66" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 42 C40 36 33 36 33 41 C33 46 40 50 40 50 C40 50 47 46 47 41 C47 36 40 36 40 42 Z" fill="#f3d6dc"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="cup-status" id="cupStatus">Perhatikan baik-baik posisi ku ya!</p>
+    <button class="btn-main" id="btnMulaiAcak" onclick="mulaiAcakCup()">Mulai Acak</button>
+    <button class="btn-main" id="btnDariGameKeSurat" style="display: none;" onclick="keStep(4)">Lanjut Buka Surat ✦</button>
+  </div>
+
+  <!-- STEP 4: Surat (Amplop Estetik dengan Baby's Breath & Segel Hati) -->
+  <div class="step" id="step4">
+    <h1 style="font-size: 28px; margin-bottom: 6px; font-weight: 500;">i have something<br><span style="font-size: 23px;">for you.</span></h1>
+
+    <!-- Amplop SVG dengan baby's breath tangkai bercabang halus -->
+    <div class="envelope-stage" id="envelopeBox" onclick="bukaSurat()">
+      <div class="envelope-tilt">
+        <svg viewBox="0 0 320 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envBase" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9e2a3f"/>
+              <stop offset="100%" stop-color="#6b1424"/>
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ad3349"/>
+              <stop offset="100%" stop-color="#7c1c2d"/>
+            </linearGradient>
+            <filter id="sealShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2b080e" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+
+          <!-- Badan amplop -->
+          <rect x="6" y="6" width="308" height="198" rx="4" fill="url(#envBase)" stroke="#f3d6dc" stroke-opacity="0.35" stroke-width="1.5"/>
+
+          <!-- Lipatan kiri & kanan -->
+          <polygon points="6,6 160,118 6,204" fill="#821e30"/>
+          <polygon points="314,6 160,118 314,204" fill="#77192a"/>
+
+          <!-- Lipatan bawah -->
+          <polygon points="6,204 160,96 314,204" fill="#8e2336" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+          <!-- Bayangan halus di bawah tutup atas -->
+          <polygon points="6,10 160,130 314,10" fill="rgba(20,4,7,0.28)"/>
+
+          <!-- Tutup segitiga atas -->
+          <polygon points="6,6 160,122 314,6" fill="url(#envFlap)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+
+          <!-- Baby's Breath Estetik (tangkai bercabang miring dari balik segel) -->
+          <g fill="none" stroke="#a9ba9d" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Tangkai utama -->
+            <path d="M160 124 C168 106, 182 88, 206 72" stroke-width="1.4"/>
+            <path d="M160 124 C150 108, 134 94, 118 88" stroke-width="1.3"/>
+            <!-- Cabang kanan -->
+            <path d="M174 102 C180 90, 188 82, 194 64" stroke-width="1"/>
+            <path d="M184 90 C196 86, 208 82, 218 80" stroke-width="0.9"/>
+            <path d="M192 80 C196 72, 200 66, 202 58" stroke-width="0.8"/>
+            <path d="M170 106 C182 102, 194 100, 206 96" stroke-width="0.9"/>
+            <!-- Cabang kiri -->
+            <path d="M148 108 C142 98, 134 86, 128 74" stroke-width="1"/>
+            <path d="M138 100 C128 102, 118 104, 108 102" stroke-width="0.9"/>
+            <path d="M142 92 C142 84, 144 76, 146 68" stroke-width="0.8"/>
+            <!-- Daun kecil lembut -->
+            <path d="M178 96 Q184 98 182 104" stroke-width="1.1"/>
+            <path d="M144 104 Q138 108 140 112" stroke-width="1.1"/>
+          </g>
+
+          <!-- Kuntum bunga putih kecil-kecil & airy -->
+          <g fill="#fffdfb">
+            <!-- Cluster kanan atas -->
+            <circle cx="206" cy="72" r="3.4"/>
+            <circle cx="209" cy="69" r="2.2" opacity="0.95"/>
+            <circle cx="203" cy="69" r="2.1" opacity="0.9"/>
+            <circle cx="202" cy="58" r="2.8"/>
+            <circle cx="205" cy="56" r="1.8" opacity="0.9"/>
+            <circle cx="194" cy="64" r="3"/>
+            <circle cx="191" cy="61" r="2" opacity="0.9"/>
+            <circle cx="197" cy="62" r="1.9" opacity="0.9"/>
+            <!-- Cluster kanan tengah -->
+            <circle cx="218" cy="80" r="2.7"/>
+            <circle cx="221" cy="78" r="1.8" opacity="0.9"/>
+            <circle cx="212" cy="84" r="2.2" opacity="0.85"/>
+            <circle cx="206" cy="96" r="2.6"/>
+            <circle cx="209" cy="94" r="1.8" opacity="0.9"/>
+            <circle cx="196" cy="92" r="2.1" opacity="0.85"/>
+            <circle cx="188" cy="74" r="2" opacity="0.9"/>
+            <circle cx="180" cy="82" r="2.4" opacity="0.85"/>
+            <!-- Cluster kiri -->
+            <circle cx="118" cy="88" r="3.1"/>
+            <circle cx="115" cy="85" r="2" opacity="0.9"/>
+            <circle cx="121" cy="85" r="1.9" opacity="0.9"/>
+            <circle cx="128" cy="74" r="2.8"/>
+            <circle cx="125" cy="72" r="1.9" opacity="0.9"/>
+            <circle cx="108" cy="102" r="2.6"/>
+            <circle cx="105" cy="100" r="1.8" opacity="0.9"/>
+            <circle cx="146" cy="68" r="2.6"/>
+            <circle cx="149" cy="66" r="1.7" opacity="0.9"/>
+            <circle cx="136" cy="84" r="2" opacity="0.85"/>
+            <circle cx="126" cy="96" r="2.2" opacity="0.85"/>
+          </g>
+
+          <!-- Titik putih krem super kecil di sela bunga -->
+          <g fill="#f5e6e8">
+            <circle cx="206" cy="72" r="1.2"/>
+            <circle cx="194" cy="64" r="1.1"/>
+            <circle cx="118" cy="88" r="1.1"/>
+            <circle cx="128" cy="74" r="1"/>
+            <circle cx="174" cy="88" r="1.5" opacity="0.85"/>
+            <circle cx="200" cy="86" r="1.4" opacity="0.8"/>
+            <circle cx="134" cy="92" r="1.4" opacity="0.85"/>
+            <circle cx="152" cy="78" r="1.3" opacity="0.8"/>
+          </g>
+
+          <!-- Segel lilin (wax seal) hati -->
+          <g filter="url(#sealShadow)">
+            <circle cx="160" cy="122" r="24" fill="#f3d6dc"/>
+            <circle cx="160" cy="122" r="19" fill="none" stroke="#80182a" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path d="M160 132 C160 132 149 125 149 118 C149 114.5 151.8 112 155 112 C157.2 112 159 113.3 160 115 C161 113.3 162.8 112 165 112 C168.2 112 171 114.5 171 118 C171 125 160 132 160 132 Z" fill="#80182a"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="envelope-hint-wrap">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 26 C14 26 8 20 8 10" stroke="#f3d6dc" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 13 L8 8 L13 12" stroke="#f3d6dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>tap the envelope to open</span>
+      </div>
+    </div>
+
+    <!-- Kertas surat yang keluar setelah diklik -->
+    <div class="paper-letter" id="paperLetter">
+      <p id="letterText"></p>
+    </div>
+
+    <button class="btn-main" id="btnKeWheel" style="display: none;" onclick="keStep('Notes')">Lanjut ke Botol Harapan ✦</button>
+  </div>
+
+  <!-- STEP NOTES: Botol "Little notes, just for you" (Ikon SVG Estetik) -->
+  <div class="step" id="stepNotes">
+    <h1 style="font-size: 27px; margin-bottom: 8px;">Little notes, <span>just for you</span></h1>
+    <p class="subtitle" style="margin-bottom: 14px; font-size: 13.5px;">
+      give it a little shake, or tap them one by one.
+    </p>
+
+    <div class="bottle-wrap" id="bottleWrap">
+      <div class="bottle-cap"></div>
+      <div class="bottle-neck"></div>
+      <div class="bottle-body" id="bottleBody">
+        <!-- Note 0: Happiness (Sun SVG) -->
+        <div class="note-token maroon" style="left: 18px; top: 180px; transform: rotate(-14deg);" onclick="bukaNote(0)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </div>
+        <!-- Note 1: Laughter (Music SVG) -->
+        <div class="note-token cream" style="left: 66px; top: 186px; transform: rotate(8deg);" onclick="bukaNote(1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <!-- Note 2: Dreams (Sparkle Star SVG) -->
+        <div class="note-token blush" style="left: 102px; top: 162px; transform: rotate(-20deg);" onclick="bukaNote(2)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/>
+          </svg>
+        </div>
+        <!-- Note 3: Love (Heart SVG) -->
+        <div class="note-token cream" style="left: 34px; top: 136px; transform: rotate(15deg);" onclick="bukaNote(3)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <!-- Note 4: Success (Award SVG) -->
+        <div class="note-token maroon" style="left: 84px; top: 118px; transform: rotate(22deg);" onclick="bukaNote(4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <!-- Note 5: New Chapter (Gift SVG) -->
+        <div class="note-token blush" style="left: 52px; top: 88px; transform: rotate(-10deg);" onclick="bukaNote(5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+      <button class="btn-main" onclick="goyangBotol()">Shake it!</button>
+      <button class="btn-secondary" onclick="keStep(5)">Lanjut ke Spin Wheel →</button>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP UNTUK LITTLE NOTES -->
+  <div class="note-modal-overlay" id="noteModal" onclick="tutupNote(event)">
+    <div class="note-modal-card" onclick="event.stopPropagation()">
+      <button class="note-modal-close" onclick="tutupNote()">×</button>
+      <div class="note-modal-icon" id="modalIcon"></div>
+      <h2 class="note-modal-title" id="modalTitle">Happiness</h2>
+      <p class="note-modal-msg" id="modalMsg">Pesan bahasa Indonesia...</p>
+      <button class="btn-maroon" onclick="goyangLagiDariModal()">Shake again!</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Spin Wheel (Dengan Tulisan di Tiap Opsi) -->
+  <div class="step" id="step5">
+    <p class="wheel-title">satu kali aja sayangg spinnyaa ✦</p>
+    <div class="wheel-container">
+      <div class="wheel-pointer"></div>
+      <canvas class="wheel-canvas" id="wheelCanvas" width="320" height="320"></canvas>
+    </div>
+    <button class="btn-main" id="spinBtn" onclick="putarRoda()">Putar Roda</button>
+    <p class="wheel-result" id="wheelResult"></p>
+    <button class="btn-secondary" id="btnKePenutup" style="display: none;" onclick="keStep(6)">Lanjut ke Penutup →</button>
+  </div>
+
+  <!-- STEP 6: Penutup (Dengan efek ketik pelan) -->
+  <div class="step" id="step6">
+    <div class="badge">The End</div>
+    <h1>Happy 23th, <span>Ardio</span></h1>
+    <p class="closing-text" id="closingText"></p>
+    <p class="closing-sign" id="closingSign">With love, Dinda.</p>
+    <button class="btn-secondary" id="btnUlang" onclick="keStep(2)" style="margin-top: 26px; display: none;">↺ Ulang dari Awal</button>
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    let countdownInterval = null;
+    let loveSnowInterval = null;
+    let lilinSudahDitiup = false;
+
+    // Target: 22 Desember 2026 jam 00:00:00 WIB
+    const targetTime = new Date('2026-12-22T00:00:00+07:00').getTime();
+
+    // Teks untuk Efek Ketik (Surat & Penutup)
+    const teksSurat = "Selamat ulang tahun 23th sayangg, semoga panjang umur, sehat selalu, dilimpahkann rejekinya, diberi sabarr yang banyaa, menjadii lebih dewasa dan semoga impian kamu terwujud ditahun ini... emm basic yya ucapannyaa tapi jujurr dehh itu yang bner bener akuu harapin.\n\nJangan lupa istirahat kalau lagi capek, kamu jangan sungkan ceritaa samaa aku dan tetap jadi versi terbaik dari diri kamu sendirii. Enjoy your day.";
+    const teksPenutup = "Sekali lagi selamat ulang tahun ya, semoga hari ini dan seterusnya selalu dipenuhi hal-hal baik buat kamu. Makasih udah selalu ada dan jadi bagian paling berarti di hidupku.";
+
+    let typingTimerSurat = null;
+    let typingTimerPenutup = null;
+
+    // Efek ketik pelan + jeda napas di tanda baca (pas buat lagu "Ini Abadi")
+    function efekKetik(el, teks, speed, callback, timerSetter) {
+      el.innerHTML = '';
+      el.classList.add('typing-cursor');
+      let i = 0;
+
+      function ketikSatu() {
+        if (i < teks.length) {
+          const char = teks.charAt(i);
+          if (char === '\n') {
+            el.innerHTML += '<br>';
+          } else {
+            el.innerHTML += char;
+          }
+          i++;
+
+          // Jeda napas ekstra biar berasa tenang & syahdu
+          let delay = speed;
+          if (char === ',') {
+            delay = speed + 280;
+          } else if (char === '.') {
+            delay = speed + 450;
+          } else if (char === '\n') {
+            delay = speed + 350;
+          }
+
+          const t = setTimeout(ketikSatu, delay);
+          timerSetter(t);
+        } else {
+          el.classList.remove('typing-cursor');
+          if (callback) callback();
+        }
+      }
+
+      ketikSatu();
+    }
+
+    function toggleMusic(event) {
+      if (event) event.stopPropagation();
+      if (isPlaying) {
+        music.pause();
+        musicBtn.innerHTML = '<span>▶</span> Putar Lagu';
+        isPlaying = false;
+      } else {
+        music.play();
+        musicBtn.innerHTML = '<span>❚❚</span> Pause Lagu';
+        isPlaying = true;
+      }
+    }
+
+    // Efek salju love transparan yang turun terus sampai penutup
+    function buatSatuLove() {
+      const container = document.getElementById('loveSnowContainer');
+      const flake = document.createElement('div');
+      flake.className = 'love-flake';
+
+      const size = Math.floor(Math.random() * 14) + 12;
+      const leftPos = Math.random() * 100;
+      const duration = Math.random() * 5 + 6;
+      const drift = (Math.random() - 0.5) * 60;
+      const maxOpacity = (Math.random() * 0.35 + 0.2).toFixed(2);
+
+      const warnaPilihan = ['#ffffff', '#f3d6dc', '#e8bcc6', '#ffdce4'];
+      const warna = warnaPilihan[Math.floor(Math.random() * warnaPilihan.length)];
+
+      flake.style.left = `${leftPos}vw`;
+      flake.style.animationDuration = `${duration}s`;
+      flake.style.setProperty('--drift', `${drift}px`);
+      flake.style.setProperty('--max-opacity', maxOpacity);
+
+      flake.innerHTML = `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${warna}" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      `;
+
+      container.appendChild(flake);
+      setTimeout(() => flake.remove(), duration * 1000);
+    }
+
+    function mulaiSaljuLove() {
+      if (loveSnowInterval) return;
+      for (let i = 0; i < 8; i++) {
+        setTimeout(buatSatuLove, i * 250);
+      }
+      loveSnowInterval = setInterval(buatSatuLove, 420);
+    }
+
+    // Transisi Tirai Terbuka bareng Salju Love
+    function bukaDenganTirai() {
+      const curtain = document.getElementById('curtainOverlay');
+      curtain.classList.remove('open');
+      curtain.classList.add('show');
+
+      keStep(2);
+      mulaiSaljuLove();
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          curtain.classList.add('open');
+        }, 60);
+      });
+
+      setTimeout(() => {
+        curtain.classList.remove('show', 'open');
+      }, 1600);
+    }
+
+    // Fungsi Interaksi Tiup Lilin (Step 3)
+    function tiupLilin() {
+      if (lilinSudahDitiup) return;
+      lilinSudahDitiup = true;
+
+      const flameBox = document.getElementById('flameBox');
+      const wrapper = document.getElementById('candleWrapper');
+      const wishText = document.getElementById('wishText');
+      const wishHint = document.getElementById('wishHint');
+      const btnKeSurat = document.getElementById('btnKeSurat');
+
+      flameBox.classList.add('blown-out');
+      wishHint.style.display = 'none';
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const puff = document.createElement('div');
+          puff.className = 'smoke-puff';
+          puff.style.setProperty('--smoke-x', `${(Math.random() - 0.5) * 32}px`);
+          wrapper.appendChild(puff);
+          setTimeout(() => puff.remove(), 1900);
+        }, i * 180);
+      }
+
+      wishText.style.opacity = '0';
+      setTimeout(() => {
+        wishText.innerHTML = 'It will come true..';
+        wishText.style.opacity = '1';
+        btnKeSurat.style.display = 'inline-block';
+      }, 450);
+    }
+
+    // Logika Mini Game Shuffle Cup
+    const cupLeftPos = [10, 114, 218];
+    let cupOrder = [0, 1, 2];
+    let prizeCupId = 1;
+    let isShuffling = false;
+    let canGuess = false;
+
+    function updatePosisiCup() {
+      for (let pos = 0; pos < 3; pos++) {
+        const cupId = cupOrder[pos];
+        document.getElementById('cup' + cupId).style.left = cupLeftPos[pos] + 'px';
+      }
+    }
+
+    function mulaiAcakCup() {
+      if (isShuffling) return;
+      isShuffling = true;
+      canGuess = false;
+
+      const status = document.getElementById('cupStatus');
+      const btnMulai = document.getElementById('btnMulaiAcak');
+      const btnLanjut = document.getElementById('btnDariGameKeSurat');
+
+      btnMulai.style.display = 'none';
+      btnLanjut.style.display = 'none';
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('cup' + i).classList.remove('lifted');
+      }
+
+      status.innerText = 'Siap... mulai mengacak!';
+
+      setTimeout(() => {
+        let count = 0;
+        const totalAcak = 7;
+
+        const intervalAcak = setInterval(() => {
+          let a = Math.floor(Math.random() * 3);
+          let b = Math.floor(Math.random() * 3);
+          while (a === b) b = Math.floor(Math.random() * 3);
+
+          const temp = cupOrder[a];
+          cupOrder[a] = cupOrder[b];
+          cupOrder[b] = temp;
+          updatePosisiCup();
+
+          count++;
+          if (count >= totalAcak) {
+            clearInterval(intervalAcak);
+            setTimeout(() => {
+              isShuffling = false;
+              canGuess = true;
+              status.innerText = 'Nah, di gelas mana aku sekarang? Pilih satu yaa!';
+            }, 420);
+          }
+        }, 430);
+      }, 650);
+    }
+
+    function pilihCup(idCup) {
+      if (!canGuess || isShuffling) return;
+      canGuess = false;
+
+      const status = document.getElementById('cupStatus');
+      const btnMulai = document.getElementById('btnMulaiAcak');
+      const btnLanjut = document.getElementById('btnDariGameKeSurat');
+
+      document.getElementById('cup' + idCup).classList.add('lifted');
+
+      if (idCup === prizeCupId) {
+        status.innerHTML = 'Yeayy bener! Akhirnya ketemu juga ✦';
+        btnLanjut.style.display = 'inline-block';
+
+        confetti({
+          particleCount: 35,
+          spread: 70,
+          origin: { y: 0.6 },
+          shapes: ['star'],
+          colors: ['#ffffff', '#f3d6dc', '#9e2a3f']
+        });
+      } else {
+        setTimeout(() => {
+          document.getElementById('cup' + prizeCupId).classList.add('lifted');
+        }, 550);
+
+        status.innerHTML = 'Yahh zonk sayang! Coba acak lagi ya~';
+        btnMulai.innerText = 'Coba Acak Lagi';
+        btnMulai.style.display = 'inline-block';
+      }
+    }
+
+    // Data & Logika "Little notes, just for you" (Pakai SVG, bukan emoji Android)
+    const daftarNotes = [
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+        title: 'Happiness',
+        msg: 'Semoga setiap hari kamu selalu dikasih kebahagiaan yang berlimpah, sama seperti bahagianya aku tiap kali ada di dekat kamu.'
+      },
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+        title: 'Laughter',
+        msg: 'Semoga tawa kita nggak pernah pudar, dan hari-hari kita selalu dipenuhi cerita lucu yang bikin makin sayang tiap harinya.'
+      },
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>`,
+        title: 'Dreams',
+        msg: 'Semoga semua mimpi, rencana, dan doa baik yang kamu simpan selama ini pelan-pelan satu per satu terwujud di tahun ini.'
+      },
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        title: 'Love',
+        msg: 'Makasih udah selalu jadi tempat paling nyaman buat pulang. Jangan pernah ragu ya, aku selalu sayang dan ada buat kamu.'
+      },
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+        title: 'Success',
+        msg: 'Semoga sukses selalu di setiap hal yang lagi kamu perjuangkan. Ingat ya, aku selalu jadi orang pertama yang dukung kamu.'
+      },
+      {
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>`,
+        title: 'New Chapter',
+        msg: 'Selamat memasuki umur 23 tahun sayang! Semoga babak baru di hidup kamu kali ini jadi tahun yang paling membahagiakan dan paling berkesan.'
+      }
+    ];
+
+    let lastNoteIndex = -1;
+
+    function bukaNote(index) {
+      lastNoteIndex = index;
+      const data = daftarNotes[index];
+      document.getElementById('modalIcon').innerHTML = data.icon;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalMsg').innerText = data.msg;
+      document.getElementById('noteModal').classList.add('show');
+    }
+
+    function tutupNote() {
+      document.getElementById('noteModal').classList.remove('show');
+    }
+
+    function goyangBotol() {
+      const bottle = document.getElementById('bottleWrap');
+      const tokens = document.querySelectorAll('.note-token');
+
+      bottle.classList.remove('shaking');
+      void bottle.offsetWidth;
+      bottle.classList.add('shaking');
+
+      tokens.forEach((tok) => {
+        const randLeft = Math.floor(Math.random() * 88) + 14;
+        const randTop = Math.floor(Math.random() * 115) + 75;
+        const randRot = Math.floor(Math.random() * 50) - 25;
+        tok.style.left = randLeft + 'px';
+        tok.style.top = randTop + 'px';
+        tok.style.transform = `rotate(${randRot}deg)`;
+      });
+
+      let nextIndex = Math.floor(Math.random() * daftarNotes.length);
+      if (nextIndex === lastNoteIndex) {
+        nextIndex = (nextIndex + 1) % daftarNotes.length;
+      }
+
+      setTimeout(() => {
+        bukaNote(nextIndex);
+      }, 650);
+    }
+
+    function goyangLagiDariModal() {
+      tutupNote();
+      setTimeout(goyangBotol, 180);
+    }
+
+    // Fungsi tombol uji coba sementara
+    function ujiCobaBuka() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      bukaDenganTirai();
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function cekDanBukaCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        bukaDenganTirai();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').innerText = pad(days);
+      document.getElementById('cdHours').innerText = pad(hours);
+      document.getElementById('cdMinutes').innerText = pad(minutes);
+      document.getElementById('cdSeconds').innerText = pad(seconds);
+    }
+
+    function mulaiLagu() {
+      music.play().catch(() => {});
+      isPlaying = true;
+      musicBtn.classList.add('show');
+
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      document.getElementById('stepLoading').classList.add('active');
+
+      setTimeout(() => {
+        if (Date.now() >= targetTime) {
+          bukaDenganTirai();
+        } else {
+          document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+          document.getElementById('stepCountdown').classList.add('active');
+          cekDanBukaCountdown();
+          countdownInterval = setInterval(cekDanBukaCountdown, 1000);
+        }
+      }, 2500);
+    }
+
+    function keStep(nomor) {
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('step' + nomor);
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (nomor === 5) {
+        gambarRoda();
+      }
+
+      if (nomor === 6) {
+        if (typingTimerPenutup) clearTimeout(typingTimerPenutup);
+        const closingEl = document.getElementById('closingText');
+        const closingSign = document.getElementById('closingSign');
+        const btnUlang = document.getElementById('btnUlang');
+
+        closingSign.classList.remove('show');
+        btnUlang.style.display = 'none';
+
+        efekKetik(
+          closingEl,
+          teksPenutup,
+          90,
+          () => {
+            closingSign.classList.add('show');
+            setTimeout(() => {
+              btnUlang.style.display = 'inline-block';
+            }, 600);
+          },
+          (t) => { typingTimerPenutup = t; }
+        );
+      }
+    }
+
+    function bukaSurat() {
+      document.getElementById('envelopeBox').style.display = 'none';
+      document.getElementById('paperLetter').style.display = 'block';
+      document.getElementById('btnKeWheel').style.display = 'none';
+
+      if (typingTimerSurat) clearTimeout(typingTimerSurat);
+      const letterEl = document.getElementById('letterText');
+
+      efekKetik(
+        letterEl,
+        teksSurat,
+        80,
+        () => {
+          document.getElementById('btnKeWheel').style.display = 'inline-block';
+        },
+        (t) => { typingTimerSurat = t; }
+      );
+    }
+
+    // Daftar hadiah spin wheel
+    const opsiHadiah = [
+      { label: "Cookies", full: "Cookies" },
+      { label: "Hug Lama", full: "Hug Lama-Lama" },
+      { label: "Movie date", full: "Nonton sama aku" },
+      { label: "Kiss", full: "1x Kecup pipi" },
+      { label: "Ngopi ", full: "ngopi sama aku" },
+      { label: "Request", full: "1x Request Apa Aja" }
+    ];
+
+    const warnaRoda = ['#7a1c2e', '#f5ecef', '#9e2a3f', '#ffffff', '#5c1623', '#e6d0d4'];
+    const warnaTeks = ['#ffffff', '#5c1623', '#ffffff', '#5c1623', '#ffffff', '#5c1623'];
+
+    function gambarRoda() {
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const center = canvas.width / 2;
+      const radius = center - 2;
+      const arc = (2 * Math.PI) / opsiHadiah.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      opsiHadiah.forEach((item, i) => {
+        const startAngle = i * arc - Math.PI / 2;
+        const endAngle = startAngle + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = warnaRoda[i];
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = warnaTeks[i];
+        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.fillText(item.label, radius - 18, 5);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(center, center, 12, 0, 2 * Math.PI);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#5c1623";
+      ctx.stroke();
+    }
+
+    let sudahBerputar = false;
+    let totalDerajat = 0;
+
+    function putarRoda() {
+      if (sudahBerputar) return;
+      sudahBerputar = true;
+
+      const wheel = document.getElementById('wheelCanvas');
+      const result = document.getElementById('wheelResult');
+      const spinBtn = document.getElementById('spinBtn');
+
+      result.innerText = "Sedang berputar...";
+      result.classList.remove('result-sparkle');
+      spinBtn.disabled = true;
+      spinBtn.style.opacity = "0.6";
+
+      const indexMenang = Math.floor(Math.random() * opsiHadiah.length);
+      const derajatPerPotong = 360 / opsiHadiah.length;
+      const targetDerajat = 360 - (indexMenang * derajatPerPotong + derajatPerPotong / 2);
+      const putaranTambahan = 360 * 5;
+      const sisaSudut = totalDerajat % 360;
+
+      totalDerajat += putaranTambahan + targetDerajat - sisaSudut;
+      wheel.style.transform = `rotate(${totalDerajat}deg)`;
+
+      setTimeout(() => {
+        sudahBerputar = false;
+        spinBtn.disabled = false;
+        spinBtn.style.opacity = "1";
+        spinBtn.innerText = "Putar Lagi";
+
+        result.classList.remove('result-sparkle');
+        void result.offsetWidth;
+        result.innerHTML = `✦ Selamat! Kamu dapet: <strong>${opsiHadiah[indexMenang].full}</strong> ✦`;
+        result.classList.add('result-sparkle');
+
+        document.getElementById('btnKePenutup').style.display = 'inline-block';
+
+        const defaults = {
+          spread: 360,
+          ticks: 70,
+          gravity: 0.4,
+          decay: 0.94,
+          startVelocity: 22,
+          shapes: ['star'],
+          colors: ['#ffffff', '#f3d6dc', '#9e2a3f', '#80182a', '#ffe6eb']
+        };
+
+        function tembakSparkle() {
+          confetti({ ...defaults, particleCount: 25, scalar: 1.1, origin: { y: 0.65 } });
+          confetti({ ...defaults, particleCount: 15, scalar: 0.7, shapes: ['circle'], origin: { y: 0.65 } });
+        }
+
+        tembakSparkle();
+        setTimeout(tembakSparkle, 180);
+        setTimeout(tembakSparkle, 360);
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
